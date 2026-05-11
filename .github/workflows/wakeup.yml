@@ -1,0 +1,15 @@
+name: Wake Render n8n
+
+on:
+  schedule:
+    # 22:50 VN = 15:50 UTC
+    - cron: "50 15 * * *"
+
+jobs:
+  wakeup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wake Render App
+        run: |
+          curl -I https://n8n-try2hack.onrender.com
